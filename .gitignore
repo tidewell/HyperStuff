@@ -1,0 +1,42 @@
+# Firmware / kernel dumps
+*.PUP.dec
+*.bin
+!kernel_module/kmod.bin
+kernel_1140.bin
+
+# Package files
+*.pkg
+
+# Build artifacts
+*.o
+*.elf
+kernel_module/kmod_offsets.h
+
+# Logs
+*.log
+
+# External reference projects (not part of HyperStuff)
+Byepervisor*/
+ShadowMountPlus/
+Y2JB/
+a53-code-exec/
+kstuff-lite/
+ps5-hv-bypass-porting/
+ps5-hv-writeups/
+ps5-linux-loader/
+ps5-payload-manager/
+ps5-pup-decrypt/
+relapse-offset-dumper/
+poc-cold-cave-exec/
+
+# Claude Code
+.claude/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
