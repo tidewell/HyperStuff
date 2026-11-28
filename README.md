@@ -37,6 +37,33 @@ The functional output is identical: same KEKCALL interface, same FSELF spoofing,
 - elfldr or equivalent ELF loader
 - Supported firmware (see `offsets/` for available versions)
 
+## Firmware Compatibility
+
+**Only FW 11.40 is supported.** It is the only firmware with complete kernel offsets, ShellCore patches, and hardware testing.
+
+| Firmware | Status | Details |
+|----------|--------|---------|
+| **11.40** | **Supported** | Complete kernel offsets, 47 ShellCore patches, tested on real hardware. |
+| All others | **Not supported** | Partial offset files included as a starting point for porting. |
+
+### Why other firmwares are not supported
+
+Offset files for 30 firmware versions (3.00 through 13.60) are included in `offsets/`, but they are **incomplete** and **not functional**:
+
+1. **Incomplete kernel offsets.** The offset files were derived from public sources (kstuff-lite, Byepervisor-Reborn, ps5-linux-loader) and are missing critical definitions required by HyperStuff. Building for these firmwares will fail or crash.
+
+2. **No ShellCore patches.** ShellCore is a userspace process whose binary layout changes every firmware update. The 47 binary patches that enable game launching, trophy unlocking, and UI-level integration must be extracted per firmware through binary analysis. Without them, user-facing features do not work.
+
+3. **No hardware testing.** Even if offsets were complete, a single wrong value causes a kernel panic. No firmware other than 11.40 has been tested on real hardware.
+
+### Porting to a new firmware
+
+The included offset files are a starting point, not a finished port. See the [Porting Guide](docs/PORTING_GUIDE.md) for the full procedure:
+
+1. Complete and verify kernel offsets for the target firmware
+2. Create ShellCore patches through binary analysis of that firmware's ShellCore
+3. Build with `make FW=XXYY` and test on real hardware
+
 ## Building
 
 ### Prerequisites
@@ -146,7 +173,7 @@ docs/
 - **Rest mode is not supported.** Entering rest mode invalidates the kernel state established by HyperStuff and Byepervisor. Resuming from rest mode will crash the console. Always perform a full shutdown or reboot instead.
 - **FPKG installation is not implemented.** FSELF loading works (the primary use case). See [FPKG Status](docs/FPKG_STATUS.md) for details and implementation guidance.
 
-## Compatibility
+## Payload Compatibility
 
 HyperStuff presents itself as kstuff to all detection methods:
 - `KEKCALL_CHECK` (syscall 0x27 with arg 0xFFFFFFFF) returns 0 (kstuff contract)
