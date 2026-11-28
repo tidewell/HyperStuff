@@ -41,7 +41,7 @@ The functional output is identical: same KEKCALL interface, same FSELF spoofing,
 
 ### Prerequisites
 
-- [PS5 Payload SDK](https://github.com/john-tornblom/ps5-payload-dev-sdk)
+- [PS5 Payload SDK](https://github.com/ps5-payload-dev/sdk)
 - x86_64 cross-toolchain with `ld.bfd` (for kernel module)
 
 ### Build
