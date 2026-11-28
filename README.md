@@ -156,7 +156,7 @@ HyperStuff presents itself as kstuff to all detection methods:
 ## Credits
 
 Based on [kstuff-lite](https://github.com/EchoStretch/kstuff-lite) by sleirsgoevy.
-Hypervisor defeat via [Byepervisor-Reborn](https://github.com/idlesauce/Byepervisor-Reborn).
+Hypervisor defeat via [Byepervisor-Reborn](https://github.com/PS5Dev/Byepervisor-Reborn).
 
 Kernel offset sources:
 - kstuff-lite prosper0gdb/offsets (data-relative, converted to ktext-relative)
